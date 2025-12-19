@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BKCO | Bulus King Coin - Official Whitepaper</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00ffa3; /* Solana Green */
+            --secondary-color: #03e1ff; /* Solana Blue */
+            --bg-dark: #0a0a0a;
+            --card-bg: #141414;
+            --text-light: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, rgba(0, 255, 163, 0.08) 0%, rgba(10, 10, 10, 1) 70%);
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 12vw, 6rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: -60px auto 50px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid #222;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .about-content p {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--secondary-color);
+            background: rgba(3, 225, 255, 0.05);
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* Section Global */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Tokenomics */
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .token-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .token-card:hover { border-color: var(--primary-color); }
+
+        .token-card h3 {
+            font-size: 3rem;
+            background: linear-gradient(to bottom, #fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Roadmap Grid */
+        .roadmap-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .phase-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .phase-box.legend { border-top-color: var(--secondary-color); }
+
+        .phase-list { list-style: none; margin-top: 15px; }
+
+        .phase-list li {
+            margin-bottom: 10px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .phase-list li i { margin-right: 10px; color: var(--primary-color); font-size: 0.7rem; }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 45px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary { background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); color: #000; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 255, 163, 0.4); }
+
+        /* Footer */
+        footer {
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 50px;
+            background: #050505;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3.5rem; }
+            .feature-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="hero-title">BKCO</h1>
+        <p class="hero-tagline">“Slow & Steady? Rocket to the Moon!” 🐢🚀</p>
+        <a href="#" class="btn btn-primary">BUY ON PUMP.FUN</a>
+    </header>
+
+    <section>
+        <div class="about-section">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>What is BKCO?</h3>
+                    <p>BKCO (Bulus King Coin) is a meme coin created for the fun-loving and experimental crypto community. Inspired by meme culture and humorous animations, BKCO provides entertainment and a unique crypto experience.</p>
+                    <p>This token was created for fun, not just serious investment. It can be used for light trading, collecting, or community activities on social media, maintaining the humorous side of the crypto world.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="feature-list">
+                        <div class="feature-item"><i class="fas fa-coins"></i> 1 Billion Supply</div>
+                        <div class="feature-item"><i class="fas fa-bolt"></i> Solana Network</div>
+                        <div class="feature-item"><i class="fas fa-users"></i> Community Driven</div>
+                        <div class="feature-item"><i class="fas fa-eye"></i> Transparent</div>
+                        <div class="feature-item"><i class="fas fa-laugh-squint"></i> Pure Meme Fun</div>
+                        <div class="feature-item"><i class="fas fa-shield-alt"></i> Low Fees</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics">
+        <div class="section-header">
+            <h2>Tokenomics</h2>
+            <p style="color: var(--text-dim);">Accessible, transparent, and built for the people.</p>
+        </div>
+        <div class="tokenomics-grid">
+            <div class="token-card">
+                <h3>85%</h3>
+                <p>Community & Airdrop</p>
+            </div>
+            <div class="token-card">
+                <h3>10%</h3>
+                <p>Team & Advisors<br><small>(Locked 1 Year)</small></p>
+            </div>
+            <div class="token-card">
+                <h3>5%</h3>
+                <p>Marketing</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap">
+        <div class="section-header">
+            <h2>The Roadmap</h2>
+        </div>
+        <div class="roadmap-container">
+            <div class="phase-box">
+                <h4>PHASE 1</h4>
+                <ul class="phase-list">
+                    <li><i class="fas fa-circle"></i> Concept & Branding</li>
+                    <li><i class="fas fa-circle"></i> Token Deploy (SOL)</li>
+                    <li><i class="fas fa-circle"></i> Launch via Pump.fun</li>
+                    <li><i class="fas fa-circle"></i> Website & X Live</li>
+                </ul>
+            </div>
+            <div class="phase-box">
+                <h4>PHASE 2</h4>
+                <ul class="phase-list">
+                    <li><i class="fas fa-circle"></i> Organic Growth</li>
+                    <li><i class="fas fa-circle"></i> 1K-5K Holders</li>
+                    <li><i class="fas fa-circle"></i> DEX Migration</li>
+                    <li><i class="fas fa-circle"></i> Meme Contests</li>
+                </ul>
+            </div>
+            <div class="phase-box">
+                <h4>PHASE 3</h4>
+                <ul class="phase-list">
+                    <li><i class="fas fa-circle"></i> 10K+ Holders</li>
+                    <li><i class="fas fa-circle"></i> CG & CMC Apply</li>
+                    <li><i class="fas fa-circle"></i> Influencer Collabs</li>
+                    <li><i class="fas fa-circle"></i> Trending on X</li>
+                </ul>
+            </div>
+            <div class="phase-box">
+                <h4>PHASE 4</h4>
+                <ul class="phase-list">
+                    <li><i class="fas fa-circle"></i> 50K-100K Holders</li>
+                    <li><i class="fas fa-circle"></i> NFT/Game Utility</li>
+                    <li><i class="fas fa-circle"></i> Potential CEX</li>
+                    <li><i class="fas fa-circle"></i> Partnerships</li>
+                </ul>
+            </div>
+            <div class="phase-box legend">
+                <h4>PHASE 5</h4>
+                <ul class="phase-list">
+                    <li><i class="fas fa-circle"></i> Ecosystem Launch</li>
+                    <li><i class="fas fa-circle"></i> Governance DAO</li>
+                    <li><i class="fas fa-circle"></i> Major Events</li>
+                    <li><i class="fas fa-circle"></i> Sustainability</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 10px; font-size: 1.2rem;">BKCO - Bulus King Coin</p>
+        <p style="color: #444; font-size: 0.8rem;">&copy; 2026 BKCO. This is a meme coin for entertainment purposes only.</p>
+    </footer>
+
+</body>
+</html>
