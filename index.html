@@ -1,330 +1,409 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BKCO | Bulus King Coin - Official Whitepaper</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Bulus King Coin ($BKCO)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    
     <style>
-        :root {
-            --primary-color: #00ffa3; /* Solana Green */
-            --secondary-color: #03e1ff; /* Solana Blue */
-            --bg-dark: #0a0a0a;
-            --card-bg: #141414;
-            --text-light: #ffffff;
-            --text-dim: #a0a0a0;
-        }
-
+        /* --- 1. SETUP DASAR (RESET) --- */
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; 
+            color: white;
+            line-height: 1.5;
             overflow-x: hidden;
         }
 
-        /* Hero Section */
-        header {
-            height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            background: radial-gradient(circle at center, rgba(0, 255, 163, 0.08) 0%, rgba(10, 10, 10, 1) 70%);
-        }
-
-        .hero-title {
-            font-size: clamp(3.5rem, 12vw, 6rem);
-            font-weight: 900;
-            letter-spacing: -3px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-        }
-
-        .hero-tagline {
-            font-size: clamp(1rem, 4vw, 1.4rem);
-            color: var(--text-dim);
-            margin-bottom: 40px;
-            font-weight: 500;
-        }
-
-        /* About Section */
-        .about-section {
-            background: var(--card-bg);
-            border-radius: 30px;
-            padding: 60px 40px;
-            margin: -60px auto 50px;
-            position: relative;
-            z-index: 2;
-            border: 1px solid #222;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-content h3 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-
-        .about-content p {
-            color: var(--text-dim);
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-
-        .feature-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .feature-item {
-            background: rgba(255,255,255,0.03);
-            padding: 15px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            border: 1px solid #333;
-            transition: 0.3s;
-        }
-
-        .feature-item:hover {
-            border-color: var(--secondary-color);
-            background: rgba(3, 225, 255, 0.05);
-        }
-
-        .feature-item i {
-            color: var(--secondary-color);
-            margin-right: 8px;
-        }
-
-        /* Section Global */
-        section {
-            padding: 80px 5%;
-            max-width: 1200px;
+        /* Container HP */
+        .mobile-container {
+            max-width: 450px;
             margin: 0 auto;
+            border-left: 1px solid #1f2937;
+            border-right: 1px solid #1f2937;
+            min-height: 100vh;
+            position: relative;
+            background-color: #050505;
         }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        /* Tokenomics */
-        .tokenomics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .token-card {
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid #222;
-            transition: 0.3s;
-        }
-
-        .token-card:hover { border-color: var(--primary-color); }
-
-        .token-card h3 {
-            font-size: 3rem;
-            background: linear-gradient(to bottom, #fff, #666);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-        }
-
-        /* Roadmap Grid */
-        .roadmap-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .phase-box {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 15px;
-            border-top: 5px solid var(--primary-color);
-        }
-
-        .phase-box.legend { border-top-color: var(--secondary-color); }
-
-        .phase-list { list-style: none; margin-top: 15px; }
-
-        .phase-list li {
-            margin-bottom: 10px;
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .phase-list li i { margin-right: 10px; color: var(--primary-color); font-size: 0.7rem; }
-
-        /* Buttons */
-        .btn {
-            padding: 15px 45px;
-            border-radius: 50px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: 0.3s;
-            display: inline-block;
+        /* --- 2. FONTS & WARNA --- */
+        h1, h2, h3, .meme-font {
+            font-family: 'Luckiest Guy', cursive;
             letter-spacing: 1px;
         }
 
-        .btn-primary { background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); color: #000; }
-        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 255, 163, 0.4); }
+        .text-gradient {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-yellow { color: #fbbf24; }
+        .text-purple { color: #c084fc; }
+        .text-green { color: #4ade80; }
+        .text-blue { color: #60a5fa; }
+        .text-red { color: #f87171; }
+        .text-gray { color: #9ca3af; }
+
+        /* Efek Kaca */
+        .glass-panel {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        /* --- 3. KOMPONEN --- */
+        
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .nav-brand { font-size: 24px; color: white; text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+
+        .btn-status {
+            background-color: #374151;
+            color: #fbbf24;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            border: 1px solid #fbbf24;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cahaya Latar */
+        .glow-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero h1 { font-size: 48px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+        .hero p { font-size: 14px; color: #d1d5db; margin-bottom: 30px; position: relative; z-index: 1; padding: 0 10px; }
+
+        .tag-king {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Social Buttons */
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; position: relative; z-index: 2; }
+        .btn-social {
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-tele { background-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3); }
+        .btn-x { background-color: #000; border: 1px solid #374151; }
+
+        /* Marquee */
+        .marquee-wrap {
+            background: #fbbf24;
+            color: black;
+            padding: 12px 0;
+            overflow: hidden;
+            border-top: 4px solid black;
+            border-bottom: 4px solid black;
+            transform: rotate(-2deg);
+            margin: 30px -10px 40px;
+            position: relative;
+            z-index: 5;
+        }
+        .marquee-content {
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 10s linear infinite;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Section Global */
+        .section { padding: 40px 20px; }
+        .section-title { font-size: 36px; text-align: center; margin-bottom: 40px; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+        /* Tokenomics Cards */
+        .token-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid;
+        }
+        .token-icon { font-size: 28px; }
+        .token-label { font-size: 12px; color: #9ca3af; font-weight: bold; letter-spacing: 1px; }
+        .token-value { font-size: 20px; font-weight: bold; }
+
+        /* Roadmap Vertical */
+        .roadmap-container {
+            max-width: 380px;
+            margin: 0 auto;
+            padding-left: 20px;
+            position: relative;
+        }
+        /* Garis Vertikal */
+        .roadmap-line {
+            position: absolute;
+            left: 39px;
+            top: 20px;
+            bottom: 20px;
+            width: 4px;
+            background: linear-gradient(to bottom, #fbbf24, #a855f7, #22c55e, #3b82f6, #ef4444);
+            border-radius: 10px;
+            z-index: 0;
+        }
+        .roadmap-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .phase-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            border: 4px solid #050505; /* Border hitam biar misah dari garis */
+            flex-shrink: 0;
+            font-family: 'Luckiest Guy', cursive;
+            color: black;
+        }
+        .phase-box {
+            margin-left: 20px;
+            flex: 1;
+            padding: 16px;
+            border-top: 3px solid;
+            background: rgba(30,30,40, 0.6);
+        }
+        .phase-title { font-size: 18px; margin-bottom: 8px; }
+        .phase-list { list-style: none; padding: 0; }
+        .phase-list li {
+            font-size: 12px;
+            color: #d1d5db;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+        .phase-list li::before {
+            content: "•";
+            color: #6b7280;
+            margin-right: 8px;
+        }
 
         /* Footer */
         footer {
-            padding: 50px 20px;
             text-align: center;
-            border-top: 1px solid #222;
-            margin-top: 50px;
-            background: #050505;
+            padding: 40px 20px;
+            border-top: 1px solid #1f2937;
+            background: #000;
         }
 
-        @media (max-width: 768px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .hero-title { font-size: 3.5rem; }
-            .feature-list { grid-template-columns: 1fr; }
-        }
+        /* Animasi */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1 class="hero-title">BKCO</h1>
-        <p class="hero-tagline">“Slow & Steady? Rocket to the Moon!” 🐢🚀</p>
-        <a href="#" class="btn btn-primary">BUY ON PUMP.FUN</a>
-    </header>
+<div class="mobile-container">
 
-    <section>
-        <div class="about-section">
-            <div class="about-grid">
-                <div class="about-content">
-                    <h3>What is BKCO?</h3>
-                    <p>BKCO (Bulus King Coin) is a meme coin created for the fun-loving and experimental crypto community. Inspired by meme culture and humorous animations, BKCO provides entertainment and a unique crypto experience.</p>
-                    <p>This token was created for fun, not just serious investment. It can be used for light trading, collecting, or community activities on social media, maintaining the humorous side of the crypto world.</p>
-                </div>
-                <div class="about-stats">
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="fas fa-coins"></i> 1 Billion Supply</div>
-                        <div class="feature-item"><i class="fas fa-bolt"></i> Solana Network</div>
-                        <div class="feature-item"><i class="fas fa-users"></i> Community Driven</div>
-                        <div class="feature-item"><i class="fas fa-eye"></i> Transparent</div>
-                        <div class="feature-item"><i class="fas fa-laugh-squint"></i> Pure Meme Fun</div>
-                        <div class="feature-item"><i class="fas fa-shield-alt"></i> Low Fees</div>
-                    </div>
-                </div>
+    <nav class="navbar">
+        <div class="nav-brand meme-font">$BKCO</div>
+        <a href="#" class="btn-status">COMING SOON</a>
+    </nav>
+
+    <section class="hero">
+        <div class="glow-bg"></div>
+
+        <div class="tag-king">👑 KING OF SOLANA</div>
+
+        <h1>THE KING <br> <span class="text-gradient">IS COMING</span></h1>
+        
+        <p>
+            Slow steady wins the race. We don't chase pumps, we build empires. <br>Join the community before launch! 🚀
+        </p>
+
+        <div class="btn-group">
+            <a href="https://t.me/Bkcobuluskingcoin" target="_blank" class="btn-social btn-tele">
+                <span>✈️</span> JOIN TELEGRAM
+            </a>
+            <a href="https://x.com/BkcoBulus" target="_blank" class="btn-social btn-x">
+                <span>✖️</span> FOLLOW TWITTER
+            </a>
+        </div>
+        
+        <p style="font-size: 10px; color: #6b7280; margin-top: 10px;">
+            *Contract Address will be released at launch. Stay tuned!
+        </p>
+
+    </section>
+
+    <div class="marquee-wrap">
+        <div class="marquee-content meme-font">
+            SLOW & STEADY WIN THE RACE • LAUNCHING SOON • NO RUG PULL • 
+            SLOW & STEADY WIN THE RACE • LAUNCHING SOON • NO RUG PULL •
+        </div>
+    </div>
+
+    <section class="section" style="background: linear-gradient(to bottom, #050505, #1a0b2e);">
+        <h2 class="section-title meme-font">TOKENOMICS</h2>
+        
+        <div class="token-card glass-panel" style="border-color: #c084fc;">
+            <div class="token-icon">💰</div>
+            <div>
+                <p class="token-label">TOTAL SUPPLY</p>
+                <p class="token-value meme-font text-purple">1,000,000,000</p>
+            </div>
+        </div>
+        <div class="token-card glass-panel" style="border-color: #60a5fa;">
+            <div class="token-icon">⚡</div>
+            <div>
+                <p class="token-label">NETWORK</p>
+                <p class="token-value meme-font text-blue">SOLANA (SOL)</p>
+            </div>
+        </div>
+        <div class="token-card glass-panel" style="border-color: #4ade80;">
+            <div class="token-icon">🔥</div>
+            <div>
+                <p class="token-label">LIQUIDITY</p>
+                <p class="token-value meme-font text-green">BURNT FOREVER</p>
             </div>
         </div>
     </section>
 
-    <section id="tokenomics">
-        <div class="section-header">
-            <h2>Tokenomics</h2>
-            <p style="color: var(--text-dim);">Accessible, transparent, and built for the people.</p>
-        </div>
-        <div class="tokenomics-grid">
-            <div class="token-card">
-                <h3>85%</h3>
-                <p>Community & Airdrop</p>
-            </div>
-            <div class="token-card">
-                <h3>10%</h3>
-                <p>Team & Advisors<br><small>(Locked 1 Year)</small></p>
-            </div>
-            <div class="token-card">
-                <h3>5%</h3>
-                <p>Marketing</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="roadmap">
-        <div class="section-header">
-            <h2>The Roadmap</h2>
-        </div>
+    <section class="section" style="background: rgba(0,0,0,0.5);">
+        <h2 class="section-title meme-font">ROADMAP</h2>
+        
         <div class="roadmap-container">
-            <div class="phase-box">
-                <h4>PHASE 1</h4>
-                <ul class="phase-list">
-                    <li><i class="fas fa-circle"></i> Concept & Branding</li>
-                    <li><i class="fas fa-circle"></i> Token Deploy (SOL)</li>
-                    <li><i class="fas fa-circle"></i> Launch via Pump.fun</li>
-                    <li><i class="fas fa-circle"></i> Website & X Live</li>
-                </ul>
+            <div class="roadmap-line"></div>
+
+            <div class="roadmap-item">
+                <div class="phase-circle" style="background: #fbbf24; box-shadow: 0 0 15px #fbbf24;">1</div>
+                <div class="phase-box glass-panel" style="border-color: #fbbf24;">
+                    <h3 class="phase-title meme-font text-yellow">PHASE 1</h3>
+                    <ul class="phase-list">
+                        <li>Concept & Branding</li>
+                        <li>Token Deploy (SOL)</li>
+                        <li>Launch Pump.fun</li>
+                        <li>Website & X Live</li>
+                    </ul>
+                </div>
             </div>
-            <div class="phase-box">
-                <h4>PHASE 2</h4>
-                <ul class="phase-list">
-                    <li><i class="fas fa-circle"></i> Organic Growth</li>
-                    <li><i class="fas fa-circle"></i> 1K-5K Holders</li>
-                    <li><i class="fas fa-circle"></i> DEX Migration</li>
-                    <li><i class="fas fa-circle"></i> Meme Contests</li>
-                </ul>
+
+            <div class="roadmap-item">
+                <div class="phase-circle" style="background: #c084fc; box-shadow: 0 0 15px #c084fc; color:white;">2</div>
+                <div class="phase-box glass-panel" style="border-color: #c084fc;">
+                    <h3 class="phase-title meme-font text-purple">PHASE 2</h3>
+                    <ul class="phase-list">
+                        <li>Organic Growth</li>
+                        <li>1K-5K Holders</li>
+                        <li>DEX Migration</li>
+                        <li>Meme Contests</li>
+                    </ul>
+                </div>
             </div>
-            <div class="phase-box">
-                <h4>PHASE 3</h4>
-                <ul class="phase-list">
-                    <li><i class="fas fa-circle"></i> 10K+ Holders</li>
-                    <li><i class="fas fa-circle"></i> CG & CMC Apply</li>
-                    <li><i class="fas fa-circle"></i> Influencer Collabs</li>
-                    <li><i class="fas fa-circle"></i> Trending on X</li>
-                </ul>
+
+            <div class="roadmap-item">
+                <div class="phase-circle" style="background: #4ade80; box-shadow: 0 0 15px #4ade80;">3</div>
+                <div class="phase-box glass-panel" style="border-color: #4ade80;">
+                    <h3 class="phase-title meme-font text-green">PHASE 3</h3>
+                    <ul class="phase-list">
+                        <li>10K+ Holders</li>
+                        <li>CG & CMC Apply</li>
+                        <li>Influencer Collabs</li>
+                        <li>Trending on X</li>
+                    </ul>
+                </div>
             </div>
-            <div class="phase-box">
-                <h4>PHASE 4</h4>
-                <ul class="phase-list">
-                    <li><i class="fas fa-circle"></i> 50K-100K Holders</li>
-                    <li><i class="fas fa-circle"></i> NFT/Game Utility</li>
-                    <li><i class="fas fa-circle"></i> Potential CEX</li>
-                    <li><i class="fas fa-circle"></i> Partnerships</li>
-                </ul>
+
+            <div class="roadmap-item">
+                <div class="phase-circle" style="background: #60a5fa; box-shadow: 0 0 15px #60a5fa; color:white;">4</div>
+                <div class="phase-box glass-panel" style="border-color: #60a5fa;">
+                    <h3 class="phase-title meme-font text-blue">PHASE 4</h3>
+                    <ul class="phase-list">
+                        <li>50K-100K Holders</li>
+                        <li>NFT/Game Utility</li>
+                        <li>Potential CEX</li>
+                        <li>Partnerships</li>
+                    </ul>
+                </div>
             </div>
-            <div class="phase-box legend">
-                <h4>PHASE 5</h4>
-                <ul class="phase-list">
-                    <li><i class="fas fa-circle"></i> Ecosystem Launch</li>
-                    <li><i class="fas fa-circle"></i> Governance DAO</li>
-                    <li><i class="fas fa-circle"></i> Major Events</li>
-                    <li><i class="fas fa-circle"></i> Sustainability</li>
-                </ul>
+
+            <div class="roadmap-item">
+                <div class="phase-circle" style="background: #f87171; box-shadow: 0 0 15px #f87171; color:white;">5</div>
+                <div class="phase-box glass-panel" style="border-color: #f87171;">
+                    <h3 class="phase-title meme-font text-red">PHASE 5</h3>
+                    <ul class="phase-list">
+                        <li>Ecosystem Launch</li>
+                        <li>Governance DAO</li>
+                        <li>Major Events</li>
+                        <li>Sustainability</li>
+                    </ul>
+                </div>
             </div>
+
         </div>
     </section>
 
     <footer>
-        <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 10px; font-size: 1.2rem;">BKCO - Bulus King Coin</p>
-        <p style="color: #444; font-size: 0.8rem;">&copy; 2026 BKCO. This is a meme coin for entertainment purposes only.</p>
+        <p class="text-gray" style="font-size: 12px; margin-bottom:10px;">
+            $BKCO is a meme coin for entertainment purposes. Crypto is risky. DYOR.
+        </p>
+        <p style="font-size: 10px; color: #4b5563;">© 2026 Bulus King Project</p>
     </footer>
+
+</div>
 
 </body>
 </html>
+
+
